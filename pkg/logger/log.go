@@ -8,8 +8,6 @@ import (
 )
 
 const format = "[flow: %s][layer: %s][msg: %s]"
-const layer = "layer"
-const flow = "flow"
 
 type logger struct {
 	sugar *zap.SugaredLogger
@@ -30,15 +28,15 @@ func bootstrapLog() *zap.SugaredLogger {
 }
 
 func (l logger) LogInfo(ctx context.CustomContext, args ...interface{}) {
-	lay, _ := ctx.GetLayer(layer)
-	fl, _ := ctx.GetFlow(flow)
+	lay, _ := ctx.GetLayer()
+	fl, _ := ctx.GetFlow()
 	msg := fmt.Sprintf(format, fl, lay, args[0])
 	l.sugar.Info(msg, args)
 }
 
 func (l logger) LogError(ctx context.CustomContext, args ...interface{}) {
-	lay, _ := ctx.GetLayer(layer)
-	fl, _ := ctx.GetFlow(flow)
+	lay, _ := ctx.GetLayer()
+	fl, _ := ctx.GetFlow()
 	msg := fmt.Sprintf(format, fl, lay, args[0])
 	l.sugar.Error(msg, args)
 }
