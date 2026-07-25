@@ -16,5 +16,5 @@ func main() {
 		WithLayer(mai)
 
 	logger := logger.New()
-	logger.LogInfo(*ctx, "Initializing main")
+	logger.LogInfo(ctx, "Initializing main")
 }
