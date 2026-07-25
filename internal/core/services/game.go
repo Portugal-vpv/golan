@@ -12,6 +12,4 @@ func NewGameService() *service {
 	return &service{}
 }
 
-func (s *service) Get(ctx context.Context, id string) (domain.Game, error) {
-
-}
+func (s *service) Get(ctx context.Context, id string) (*domain.Game, error) { return nil, nil }
